@@ -1,0 +1,42 @@
+.goal-card {
+  background-color: #b4f9dc !important;
+  border: none !important;
+  border-radius: 24px !important;
+  margin-bottom: 24px;
+}
+
+.goal-card-body {
+  padding: 24px;
+  text-align: center;
+}
+
+.goal-card-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 10px;
+}
+
+.goal-card-text {
+  font-size: 20px;
+  color: #111111;
+  margin-bottom: 18px;
+}
+
+.goal-card-button-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.goal-card-button {
+  background-color: #d1d5ff !important;
+  border: none !important;
+  color: #222222 !important;
+  border-radius: 999px !important;
+  padding: 12px 36px !important;
+  font-weight: 500;
+}
+
+.goal-card-button:hover {
+  opacity: 0.95;
+}

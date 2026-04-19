@@ -1,0 +1,46 @@
+.goal-form-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.goal-form {
+  width: 100%;
+}
+
+.goal-label {
+  font-size: 32px;
+  font-weight: 400;
+  color: #222222;
+  margin-bottom: 10px;
+}
+
+.goal-input {
+  background-color: #d9d9d9 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  min-height: 48px;
+}
+
+.goal-textarea {
+  resize: none;
+}
+
+.goal-button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.goal-button {
+  background-color: #d1d5ff !important;
+  border: none !important;
+  color: #222222 !important;
+  border-radius: 999px !important;
+  padding: 12px 36px !important;
+  font-weight: 500;
+}
+
+.goal-button:hover {
+  opacity: 0.95;
+}

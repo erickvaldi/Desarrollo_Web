@@ -1,0 +1,39 @@
+.app {
+  min-height: 100vh;
+  background-color: #efefef;
+}
+
+.app-content {
+  padding: 50px 20px;
+}
+
+.items-wrapper {
+  width: 100%;
+}
+
+.mobile-button-section {
+  display: none;
+}
+
+.mobile-form-modal {
+  background-color: #efefef;
+  padding: 24px;
+}
+
+@media (max-width: 991px) {
+  .app-content {
+    padding: 30px 15px;
+  }
+
+  .desktop-form-column {
+    display: none;
+  }
+
+  .mobile-button-section {
+    display: block;
+  }
+
+  .items-wrapper {
+    margin-top: 20px;
+  }
+}

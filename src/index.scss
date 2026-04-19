@@ -1,0 +1,16 @@
+$primary: #b4f9dc;
+$secondary: #b4f9dc;
+$border-radius: 0.75rem;
+$third: #d1d5ff;
+
+@import "bootstrap/scss/bootstrap";
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #efefef;
+}
+
+* {
+  box-sizing: border-box;
+}
