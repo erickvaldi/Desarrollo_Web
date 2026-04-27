@@ -10,15 +10,21 @@
   text-align: center;
 }
 
-.goal-card-title {
-  font-size: 30px;
+.goal-card-main-title {
+  font-size: 28px;
   font-weight: 700;
   color: #111111;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.goal-card-label {
+  font-size: 18px;
+  color: #111111;
+  margin-bottom: 8px;
 }
 
 .goal-card-text {
-  font-size: 20px;
+  font-size: 18px;
   color: #111111;
   margin-bottom: 18px;
 }
@@ -32,8 +38,8 @@
   background-color: #d1d5ff !important;
   border: none !important;
   color: #222222 !important;
-  border-radius: 999px !important;
-  padding: 12px 36px !important;
+  border-radius: 12px !important;
+  padding: 10px 24px !important;
   font-weight: 500;
 }
 

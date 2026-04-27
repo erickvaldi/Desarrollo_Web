@@ -5,15 +5,17 @@ import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
 import Modal from 'react-bootstrap/Modal'
 import Menu from './components/Menu/Menu'
-import GoalForm from './components/Form/Form'
 import Item from './components/Item/Item'
+import FormTaskAndGoal from './components/Form/Form'
 import AddingMobileButton from './components/AddingMobileButton/AddingMobileButton'
+import { useTaskStore } from './store/taskStore'
 
 function App() {
   const [showModal, setShowModal] = useState(false)
+  const tasks = useTaskStore((state) => state.tasks)
 
-  const openModal = () => setShowModal(true)
-  const closeModal = () => setShowModal(false)
+  const handleOpenModal = () => setShowModal(true)
+  const handleCloseModal = () => setShowModal(false)
 
   return (
     <div className="app">
@@ -22,42 +24,38 @@ function App() {
       <main className="app-content">
         <Container>
           <div className="mobile-button-section">
-            <AddingMobileButton onClick={openModal} />
+            <AddingMobileButton onClick={handleOpenModal} />
           </div>
 
           <Row>
             <Col xs={12} lg={6} className="desktop-form-column">
-              <GoalForm />
+              <FormTaskAndGoal />
             </Col>
 
             <Col xs={12} lg={6}>
               <div className="items-wrapper">
-                <Item
-                  name="Proyecto de Curso de desarrollo web"
-                  description="Elaborar una aplicación web responsive en la que se pueda llevar control de mis metas y tareas personales."
-                  dueDate="31/05/2024"
-                />
-
-                <Item
-                  name="Terminar de leer libro"
-                  description="Finalizar mi libro de React."
-                  dueDate="31/05/2024"
-                />
-
-                <Item
-                  name="Subir Actividad 1"
-                  description="Responder el test en el GES correspondiente a la actividad 1."
-                  dueDate="31/05/2024"
-                />
+                {tasks.length === 0 ? (
+                  <p className="empty-state">No hay tareas registradas.</p>
+                ) : (
+                  tasks.map((task) => (
+                    <Item
+                      key={task.id}
+                      id={task.id}
+                      name={task.name}
+                      description={task.description}
+                      dueDate={task.dueDate}
+                    />
+                  ))
+                )}
               </div>
             </Col>
           </Row>
         </Container>
       </main>
 
-      <Modal show={showModal} onHide={closeModal} centered>
+      <Modal show={showModal} onHide={handleCloseModal} centered>
         <Modal.Body className="mobile-form-modal">
-          <GoalForm />
+          <FormTaskAndGoal onSuccess={handleCloseModal} />
         </Modal.Body>
       </Modal>
     </div>

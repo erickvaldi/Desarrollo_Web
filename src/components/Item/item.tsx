@@ -1,28 +1,40 @@
-import './Item.scss'
-import Card from 'react-bootstrap/Card'
 import Button from 'react-bootstrap/Button'
+import Card from 'react-bootstrap/Card'
+import './Item.scss'
+import { useTaskStore } from '../../store/taskStore'
 
 type ItemProps = {
+  id: number
   name: string
   description: string
   dueDate: string
 }
 
-function Item({ name, description, dueDate }: ItemProps) {
+function Item({ id, name, description, dueDate }: ItemProps) {
+  const removeTask = useTaskStore((state) => state.removeTask)
+
   return (
     <Card className="goal-card">
       <Card.Body className="goal-card-body">
-        <h3 className="goal-card-title">Nombre</h3>
-        <p className="goal-card-text">{name}</p>
+        <Card.Title className="goal-card-main-title">{name}</Card.Title>
 
-        <h3 className="goal-card-title">Descripción</h3>
-        <p className="goal-card-text">{description}</p>
+        <Card.Text className="fw-bold goal-card-label">
+          Descripción
+        </Card.Text>
+        <Card.Text className="goal-card-text">{description}</Card.Text>
 
-        <h3 className="goal-card-title">Fecha de Vencimiento</h3>
-        <p className="goal-card-text">{dueDate}</p>
+        <Card.Text className="fw-bold goal-card-label">
+          Fecha de Vencimiento
+        </Card.Text>
+        <Card.Text className="goal-card-text">{dueDate}</Card.Text>
 
         <div className="goal-card-button-wrapper">
-          <Button className="goal-card-button">Eliminar</Button>
+          <Button
+            className="goal-card-button"
+            onClick={() => removeTask(id)}
+          >
+            Eliminar
+          </Button>
         </div>
       </Card.Body>
     </Card>
