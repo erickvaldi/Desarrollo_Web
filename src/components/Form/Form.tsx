@@ -3,6 +3,8 @@ import './Form.scss'
 import Button from 'react-bootstrap/Button'
 import Form from 'react-bootstrap/Form'
 import { useTaskStore } from '../../store/taskStore'
+import { useGoalStore } from '../../store/goalStore'
+import { useMenuStore } from '../../store/menuStore'
 
 type FormTaskAndGoalProps = {
   onSuccess?: () => void
@@ -10,17 +12,14 @@ type FormTaskAndGoalProps = {
 
 function FormTaskAndGoal({ onSuccess }: FormTaskAndGoalProps) {
   const addTask = useTaskStore((state) => state.addTask)
+  const addGoal = useGoalStore((state) => state.addGoal)
+  const active = useMenuStore((state) => state.menu.active)
 
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
   const [dueDate, setDueDate] = useState('')
 
-  const formatDate = (date: string) => {
-    const [year, month, day] = date.split('-')
-    return `${day}/${month}/${year}`
-  }
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
     if (!name.trim() || !description.trim() || !dueDate) {
@@ -28,11 +27,19 @@ function FormTaskAndGoal({ onSuccess }: FormTaskAndGoalProps) {
       return
     }
 
-    addTask({
-      name: name.trim(),
-      description: description.trim(),
-      dueDate: formatDate(dueDate),
-    })
+    if (active === 'tasks') {
+      await addTask({
+        name: name.trim(),
+        description: description.trim(),
+        dueDate,
+      })
+    } else {
+      await addGoal({
+        name: name.trim(),
+        description: description.trim(),
+        dueDate,
+      })
+    }
 
     setName('')
     setDescription('')
@@ -77,7 +84,7 @@ function FormTaskAndGoal({ onSuccess }: FormTaskAndGoalProps) {
 
         <div className="goal-button-wrapper">
           <Button type="submit" className="goal-button">
-            Agregar Meta
+            {active === 'tasks' ? 'Agregar Tarea' : 'Agregar Meta'}
           </Button>
         </div>
       </Form>

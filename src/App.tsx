@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.scss'
 import Container from 'react-bootstrap/Container'
 import Row from 'react-bootstrap/Row'
@@ -9,13 +9,29 @@ import Item from './components/Item/Item'
 import FormTaskAndGoal from './components/Form/Form'
 import AddingMobileButton from './components/AddingMobileButton/AddingMobileButton'
 import { useTaskStore } from './store/taskStore'
+import { useGoalStore } from './store/goalStore'
+import { useMenuStore } from './store/menuStore'
 
 function App() {
   const [showModal, setShowModal] = useState(false)
+
+  const active = useMenuStore((state) => state.menu.active)
+
   const tasks = useTaskStore((state) => state.tasks)
+  const fetchTasks = useTaskStore((state) => state.fetchTasks)
+
+  const goals = useGoalStore((state) => state.goals)
+  const fetchGoals = useGoalStore((state) => state.fetchGoals)
 
   const handleOpenModal = () => setShowModal(true)
   const handleCloseModal = () => setShowModal(false)
+
+  useEffect(() => {
+    fetchTasks()
+    fetchGoals()
+  }, [fetchTasks, fetchGoals])
+
+  const itemsToShow = active === 'tasks' ? tasks : goals
 
   return (
     <div className="app">
@@ -34,16 +50,20 @@ function App() {
 
             <Col xs={12} lg={6}>
               <div className="items-wrapper">
-                {tasks.length === 0 ? (
-                  <p className="empty-state">No hay tareas registradas.</p>
+                {itemsToShow.length === 0 ? (
+                  <p className="empty-state">
+                    {active === 'tasks'
+                      ? 'No hay tareas registradas.'
+                      : 'No hay metas registradas.'}
+                  </p>
                 ) : (
-                  tasks.map((task) => (
+                  itemsToShow.map((item) => (
                     <Item
-                      key={task.id}
-                      id={task.id}
-                      name={task.name}
-                      description={task.description}
-                      dueDate={task.dueDate}
+                      key={item.id}
+                      id={item.id}
+                      name={item.name}
+                      description={item.description}
+                      dueDate={item.dueDate}
                     />
                   ))
                 )}

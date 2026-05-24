@@ -1,6 +1,6 @@
 # Control de Metas
 
-Proyecto realizado para la Actividad Unidad I del curso Diseño de Aplicaciones Web.
+Proyecto realizado para la Actividad Unidad I del curso Desarrollo de Aplicaciones Web.
 
 ## Descripción
 Esta aplicación web es una maqueta para llevar el control de tareas y metas personales.  
@@ -23,3 +23,4 @@ Fue desarrollada con React, Vite, TypeScript, React-Bootstrap y SCSS.
 
 ## Autor
 Erick Valdiviezo
+Carné: 25006944

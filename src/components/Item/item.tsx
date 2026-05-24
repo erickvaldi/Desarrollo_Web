@@ -2,9 +2,11 @@ import Button from 'react-bootstrap/Button'
 import Card from 'react-bootstrap/Card'
 import './Item.scss'
 import { useTaskStore } from '../../store/taskStore'
+import { useGoalStore } from '../../store/goalStore'
+import { useMenuStore } from '../../store/menuStore'
 
 type ItemProps = {
-  id: number
+  id: string
   name: string
   description: string
   dueDate: string
@@ -12,6 +14,16 @@ type ItemProps = {
 
 function Item({ id, name, description, dueDate }: ItemProps) {
   const removeTask = useTaskStore((state) => state.removeTask)
+  const removeGoal = useGoalStore((state) => state.removeGoal)
+  const active = useMenuStore((state) => state.menu.active)
+
+  const handleDelete = () => {
+    if (active === 'tasks') {
+      removeTask(id)
+    } else {
+      removeGoal(id)
+    }
+  }
 
   return (
     <Card className="goal-card">
@@ -31,7 +43,7 @@ function Item({ id, name, description, dueDate }: ItemProps) {
         <div className="goal-card-button-wrapper">
           <Button
             className="goal-card-button"
-            onClick={() => removeTask(id)}
+            onClick={handleDelete}
           >
             Eliminar
           </Button>

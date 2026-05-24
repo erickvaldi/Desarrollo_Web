@@ -1,13 +1,13 @@
-import { create } from 'zustand';
-import { devtools } from 'zustand/middleware';
+import { create } from 'zustand'
+import { devtools } from 'zustand/middleware'
 
-type menu = {
-  active: string;
+type Menu = {
+  active: string
 }
 
 type MenuState = {
-  menu: menu;
-  setActive: (active: string) => void;
+  menu: Menu
+  setActive: (active: string) => void
 }
 
 export const useMenuStore = create<MenuState>()(

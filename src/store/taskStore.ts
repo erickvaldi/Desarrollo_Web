@@ -1,8 +1,9 @@
 import { create } from 'zustand'
 import { devtools } from 'zustand/middleware'
+import { addTaskApi, getTasksApi, removeTaskApi } from '../api/taskApi'
 
 export type Task = {
-  id: number
+  id: string
   name: string
   description: string
   dueDate: string
@@ -10,57 +11,53 @@ export type Task = {
 
 type TaskState = {
   tasks: Task[]
-  addTask: (task: Omit<Task, 'id'>) => void
-  removeTask: (id: number) => void
+  setTasks: (tasks: Task[]) => void
+  fetchTasks: () => Promise<void>
+  addTask: (task: Omit<Task, 'id'>) => Promise<void>
+  removeTask: (id: string) => Promise<void>
 }
 
 export const useTaskStore = create<TaskState>()(
   devtools(
     (set) => ({
-      tasks: [
-        {
-          id: 1,
-          name: 'Proyecto de Curso de desarrollo web',
-          description:
-            'Elaborar una aplicación web responsive en la que se pueda llevar control de mis metas y tareas personales.',
-          dueDate: '31/05/2026',
-        },
-        {
-          id: 2,
-          name: 'Terminar de leer libro',
-          description: 'Finalizar mi libro de React.',
-          dueDate: '31/05/2026',
-        },
-        {
-          id: 3,
-          name: 'Subir Actividad 1',
-          description:
-            'Responder el test en el GES correspondiente a la actividad 1.',
-          dueDate: '31/05/2026',
-        },
-      ],
-      addTask: (task) =>
-        set(
-          (state) => ({
-            tasks: [
-              ...state.tasks,
-              {
-                id: new Date().getTime(),
-                ...task,
-              },
-            ],
-          }),
-          false,
-          'addTask',
-        ),
-      removeTask: (id) =>
-        set(
-          (state) => ({
-            tasks: state.tasks.filter((task) => task.id !== id),
-          }),
-          false,
-          'removeTask',
-        ),
+      tasks: [],
+
+      setTasks: (tasks) => set({ tasks }, false, 'setTasks'),
+
+      fetchTasks: async () => {
+        const response = await getTasksApi()
+
+        const formattedTasks = response.map((task) => ({
+          id: task._id || String(task.id),
+          name: task.name,
+          description: task.description,
+          dueDate: task.dueDate
+            ? new Date(task.dueDate).toLocaleDateString('es-GT')
+            : '',
+        }))
+
+        set({ tasks: formattedTasks }, false, 'fetchTasks')
+      },
+
+      addTask: async (task) => {
+        const response = await addTaskApi(task)
+
+        const newTask = {
+          id: response._id || String(response.id),
+          name: response.name,
+          description: response.description,
+          dueDate: response.dueDate
+            ? new Date(response.dueDate).toLocaleDateString('es-GT')
+            : '',
+        }
+
+        set((state) => ({ tasks: [...state.tasks, newTask] }), false, 'addTask')
+      },
+
+      removeTask: async (id) => {
+        await removeTaskApi(id)
+        set((state) => ({ tasks: state.tasks.filter((task) => task.id !== id) }), false, 'removeTask')
+      },
     }),
     { name: 'task-store' },
   ),
